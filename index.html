@@ -267,39 +267,6 @@
     .built ul { grid-template-columns: 1fr; }
   }
 
-  /* ---- глава 2: сцена держится ---------------------------------------------- */
-  .frame { height: 100%; display: grid; grid-template-columns: 5fr 7fr; }
-  .frame__copy { position: relative; padding: 0 clamp(1.5rem, 5vw, 5rem) 0 calc(var(--v-gutter) + clamp(1.5rem, 3vw, 3rem)); }
-  .frame__head { position: absolute; left: calc(var(--v-gutter) + clamp(1.5rem, 3vw, 3rem)); top: clamp(2rem, 6vh, 4rem); }
-  .frame__cue { position: absolute; left: calc(var(--v-gutter) + clamp(1.5rem, 3vw, 3rem)); right: clamp(1.5rem, 5vw, 5rem); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(5rem, 12vh, 7rem) clamp(4rem, 10vh, 6rem); }
-  .frame__cue > * { max-width: 34rem; }
-  .frame__cue .v-label { display: block; margin-bottom: var(--v-3); color: var(--v-accent); }
-  .frame__cue h3 { font-family: var(--v-font-display); font-weight: 700; font-size: clamp(1.7rem, 1.1rem + 1.7vw, 2.7rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
-  .frame__cue p { margin-top: var(--v-4); color: var(--v-ink-soft); max-width: 40ch; }
-  .frame__cue p b { color: var(--v-ink); font-weight: 600; }
-  .frame__steps { position: absolute; left: calc(var(--v-gutter) + clamp(1.5rem, 3vw, 3rem)); bottom: clamp(2rem, 6vh, 4rem); display: flex; gap: var(--v-3); align-items: center; }
-  .frame__steps i { display: block; width: 2.4rem; height: 2px; background: var(--v-hair-strong); transform-origin: left; }
-  .frame__steps i::after { content: ""; display: block; height: 100%; width: 100%; background: var(--v-accent); transform-origin: left; transform: scaleX(0); }
-  .frame__steps i:nth-child(1)::after { transform: scaleX(clamp(0, calc(var(--v-p, 0) / .33), 1)); }
-  .frame__steps i:nth-child(2)::after { transform: scaleX(clamp(0, calc((var(--v-p, 0) - .33) / .33), 1)); }
-  .frame__steps i:nth-child(3)::after { transform: scaleX(clamp(0, calc((var(--v-p, 0) - .66) / .34), 1)); }
-  .frame__fig { position: relative; overflow: hidden; }
-  .frame__fig > div { position: absolute; left: 0; right: 0; top: -6vh; bottom: -6vh; will-change: transform; }
-  .frame__fig img { width: 100%; height: 100%; object-fit: cover; }
-  .frame__fig figcaption { position: absolute; right: var(--v-gutter); bottom: clamp(1.5rem, 5vh, 3rem); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; font-weight: 500;
-    color: var(--v-ink); background: color-mix(in oklab, var(--v-canvas) 92%, transparent); padding: .5em .8em; border-radius: var(--v-radius); }
-  @media (max-width: 860px) {
-    .frame { grid-template-columns: 1fr; grid-template-rows: 44svh 1fr; }
-    .frame__fig { order: 0; }
-    .frame__copy { order: 1; padding: 0 var(--v-gutter); }
-    .frame__head { left: var(--v-gutter); top: var(--v-5); }
-    .frame__cue { left: var(--v-gutter); right: var(--v-gutter); padding-block: 3.5rem 3rem; }
-    .frame__cue h3 { font-size: var(--v-t-xl); }
-    .frame__cue p { font-size: var(--v-t-sm); }
-    .frame__steps { left: var(--v-gutter); bottom: var(--v-5); }
-    .frame__fig figcaption { bottom: var(--v-4); right: var(--v-gutter); }
-  }
-
   /* ---- глава 2 «Коробка»: фото во всю ширину + три факта в ряд, без закрепления ---------- */
   .box__fig { margin: 0; }
   .box__img { position: relative; overflow: hidden; aspect-ratio: 21 / 9; border-radius: var(--v-radius); background: var(--v-surface); }
