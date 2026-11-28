@@ -934,18 +934,17 @@
 
   // Первый экран: дом растёт по этапам – анимация сама, без прокрутки. Слои в DOM снизу вверх:
   // каркас, кровля, окна и двери, облицовка. Каждый шаг: пауза HOLD, затем проявление FADE
-  // следующего слоя поверх непрозрачного нижнего. Останавливается на готовом доме.
+  // следующего слоя поверх непрозрачного нижнего. Готовый дом держится FINAL, затем за RESET
+  // плавно возвращается к каркасу – и цикл по кругу, пока первый экран виден.
   // Если посетитель просит меньше движения – сразу показываем готовый дом.
   (function () {
     var act = document.getElementById('cover');
     var imgs = act.querySelectorAll('.cover__img');
     var states = document.getElementById('coverState').children;
     var dots = document.getElementById('coverScale').children;
-    var n = imgs.length, HOLD = 1100, FADE = 900, START = 700, lastK = -1;
+    var n = imgs.length, HOLD = 1800, FADE = 1200, FINAL = 3500, RESET = 1400, START = 700, lastK = -1;
     function ss(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
-    function paint(f) {
-      for (var i = 1; i < n; i++) { var o = f - (i - 1); imgs[i].style.opacity = (o < 0 ? 0 : o > 1 ? 1 : o).toFixed(3); }
-      var k = Math.round(f);
+    function mark(k) {
       if (k !== lastK) {
         lastK = k;
         for (var j = 0; j < n; j++) {
@@ -955,18 +954,32 @@
         }
       }
     }
+    // f: 0 = каркас … n-1 = готовый дом
+    function paint(f) {
+      for (var i = 1; i < n; i++) { var o = f - (i - 1); imgs[i].style.opacity = (o < 0 ? 0 : o > 1 ? 1 : o).toFixed(3); }
+      mark(Math.round(f));
+    }
+    // r: 0…1 – возврат от готового дома к каркасу. Промежуточные слои под домом гасим сразу
+    // (их не видно), затем растворяем дом – под ним открывается каркас, без мешанины кадров.
+    function paintReset(r) {
+      for (var i = 1; i < n - 1; i++) imgs[i].style.opacity = '0';
+      imgs[n - 1].style.opacity = (1 - ss(r)).toFixed(3);
+      mark(r < 0.5 ? n - 1 : 0);
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paint(n - 1); return; }
     paint(0);
-    var t0 = null, step = HOLD + FADE, run = 0, loaded = false, visible = true, played = false;
+    var t0 = null, step = HOLD + FADE, build = (n - 1) * step, cycle = build + FINAL + RESET, run = 0, loaded = false, visible = true, played = false;
     function play(delay) {
       var id = ++run; t0 = null; played = true;
       requestAnimationFrame(function tick(now) {
         if (id !== run) return;                       // запущен новый проигрыш или экран ушёл – этот останавливаем
         if (t0 === null) t0 = now + delay;
-        var t = Math.max(now - t0, 0), f = 0;
-        for (var b = 1; b < n; b++) f += ss((t - (b - 1) * step - HOLD) / FADE);
-        paint(f);
-        if (f < n - 1) requestAnimationFrame(tick);
+        var t = Math.max(now - t0, 0) % cycle, f = 0;
+        if (t < build + FINAL) {
+          for (var b = 1; b < n; b++) f += ss((t - (b - 1) * step - HOLD) / FADE);
+          paint(f);
+        } else paintReset((t - build - FINAL) / RESET);
+        requestAnimationFrame(tick);                    // по кругу; останавливает только уход экрана из вида
       });
     }
     // Первый проигрыш – после загрузки кадров (не позже чем через 3 с), чтобы не проявлять пустоту.
