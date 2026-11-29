@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow" data-publish>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{компания}} · строительство домов и бань в Москве по этапам</title>
-<meta name="description" content="Строительство каркасных домов и бань в Москве и области: пять этапов, смета в договоре, оплата после приёмки этапа по акту. Предварительная стоимость – в калькуляторе на сайте.">
-<meta property="og:title" content="{{компания}} · дома и бани в Москве по этапам">
+<script>/* сайт всегда открывается с первого экрана: без возврата прокрутки и без хвоста #раздел в адресе */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);</script>
+<title>{{компания}} · каркасные дома и бани в Подмосковье по этапам</title>
+<meta name="description" content="Строительство каркасных домов и бань в Подмосковье: пять этапов, смета в договоре, оплата после приёмки этапа по акту. Предварительная стоимость – в калькуляторе на сайте.">
+<meta property="og:title" content="{{компания}} · каркасные дома и бани в Подмосковье">
 <meta property="og:description" content="Пять этапов, смета в договоре, оплата после акта. Калькулятор стоимости по площади и типу работ.">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:type" content="website">
@@ -108,7 +111,7 @@
     font-family: var(--v-font-text); font-size: .82rem; line-height: 1.3; }
   .demo-for b { color: var(--v-accent); font-weight: 600; }
   @media (max-width: 600px) { .demo-for { font-size: .72rem; } }
-  .title__body h1 { font-size: clamp(2.4rem, 1rem + 4.6vw, 5.4rem); line-height: .96; max-width: 13ch; }
+  .title__body h1 { font-size: clamp(2.3rem, 1rem + 3.7vw, 4.6rem); line-height: .98; max-width: 17ch; }
   .title__body .v-lede { margin-top: var(--v-5); max-width: 40ch; color: var(--v-ink); }
   .title__body .v-lede b { font-weight: 600; }
   .title__cta { margin-top: var(--v-5); display: flex; flex-direction: column; align-items: flex-start; gap: var(--v-4); }
@@ -166,7 +169,7 @@
   @media (min-width: 861px) and (max-height: 840px) {
     .title__body { padding-block: var(--v-4) var(--v-4); }
     .title__body .v-label { margin-bottom: var(--v-3); }
-    .title__body h1 { font-size: clamp(2.4rem, 1rem + 4.2vw, 4.6rem); }
+    .title__body h1 { font-size: clamp(2.3rem, 1rem + 3.3vw, 4rem); }
     .title__body .v-lede { margin-top: var(--v-4); font-size: var(--v-t-base); }
     .title__cta { margin-top: var(--v-4); gap: var(--v-3); }
     .title__price { max-width: 46ch; padding: .55rem .85rem .6rem; }
@@ -375,20 +378,48 @@
     .colophon__foot { margin-top: var(--v-7); }
   }
 
-  /* ---- меню в шапке первого экрана ----------------------------------------------------- */
-  .title__head { align-items: center; }
-  .menu { display: flex; gap: clamp(.9rem, 2vw, 2rem); pointer-events: auto; }
-  .menu a { color: var(--v-ink); text-decoration: none; font-size: var(--v-t-sm); font-weight: 500; padding: .6em 0; white-space: nowrap;
-    background: linear-gradient(var(--v-accent), var(--v-accent)) 0 85% / 0 1.5px no-repeat; transition: background-size .25s var(--v-ease-out); }
-  .menu a:hover, .menu a:focus-visible { background-size: 100% 1.5px; }
-  .menu a[href="#raschet"] { color: var(--v-accent); font-weight: 600; }
+  /* ---- шапка: закреплена, на телефоне «бутерброд» --------------------------------------- */
+  html { scroll-padding-top: 4.5rem; }
+  .hdr { position: fixed; z-index: 50; inset: 0 0 auto 0; height: 4.25rem; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.5rem);
+    padding-inline: var(--v-gutter); color: #f1efea; background: rgb(27 31 35 / 0); border-bottom: 1px solid transparent;
+    transition: background-color .3s var(--v-ease-out), border-color .3s var(--v-ease-out); }
+  .hdr.is-scrolled, .hdr.is-open { background: rgb(27 31 35 / .94); border-bottom-color: rgb(241 239 234 / .1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .hdr__mark { font-family: var(--v-font-display); font-weight: 700; font-size: var(--v-t-base); letter-spacing: -.01em; color: inherit; text-decoration: none;
+    display: inline-flex; align-items: center; gap: .5em; white-space: nowrap; }
+  .hdr__mark i { width: .7em; height: .7em; border: .18em solid #d19352; display: inline-block; }
+  .hdr__nav { display: flex; gap: clamp(.9rem, 1.8vw, 1.9rem); margin-left: auto; }
+  .hdr__nav a { color: inherit; text-decoration: none; font-size: var(--v-t-sm); font-weight: 500; padding: .6em 0; white-space: nowrap;
+    background: linear-gradient(#f2a541, #f2a541) 0 85% / 0 1.5px no-repeat; transition: background-size .25s var(--v-ease-out); }
+  .hdr__nav a:hover, .hdr__nav a:focus-visible { background-size: 100% 1.5px; }
+  .hdr__cta { flex: none; display: inline-flex; align-items: center; padding: .72em 1.3em; border-radius: 4px; background: #f2a541; color: #1b1409;
+    font-weight: 700; font-size: var(--v-t-sm); text-decoration: none; white-space: nowrap; box-shadow: 0 6px 20px -6px rgb(242 165 65 / .6);
+    transition: background-color .2s var(--v-ease-out), box-shadow .2s var(--v-ease-out), transform .2s var(--v-ease-out); }
+  .hdr__cta:hover, .hdr__cta:focus-visible { background: #ffb95e; box-shadow: 0 8px 26px -6px rgb(255 185 94 / .75); transform: translateY(-1px); }
+  .hdr__burger { display: none; }
+  .cover .title { padding-top: calc(4.25rem + var(--v-4)); }
   @media (max-width: 860px) {
-    .v-page .title__head { flex-direction: column; align-items: stretch; gap: var(--v-2); }
-    .menu { overflow-x: auto; scrollbar-width: none; gap: 1.1rem; margin-inline: calc(-1 * var(--v-gutter)); padding-inline: var(--v-gutter);
-      -webkit-mask: linear-gradient(to right, #000 85%, transparent); mask: linear-gradient(to right, #000 85%, transparent); }
-    .menu::-webkit-scrollbar { display: none; }
-    .menu a { padding: .5em 0; }
+    html { scroll-padding-top: 3.75rem; }
+    .hdr { height: 3.5rem; gap: .75rem; }
+    .hdr__mark { margin-right: auto; font-size: .95rem; }
+    .hdr__cta { padding: .6em .95em; font-size: .8rem; }
+    .hdr__burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 2.75rem; height: 2.75rem; margin-right: -.6rem;
+      padding: 0 .65rem; border: 0; background: none; color: inherit; cursor: pointer; }
+    .hdr__burger span { display: block; height: 2px; border-radius: 1px; background: currentColor; transition: transform .25s var(--v-ease-out), opacity .2s; }
+    .hdr.is-open .hdr__burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hdr.is-open .hdr__burger span:nth-child(2) { opacity: 0; }
+    .hdr.is-open .hdr__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .hdr__nav { position: fixed; inset: 3.5rem 0 auto 0; margin: 0; flex-direction: column; gap: 0; padding: .5rem var(--v-gutter) 1.25rem;
+      background: rgb(27 31 35 / .97); border-bottom: 1px solid rgb(241 239 234 / .1); visibility: hidden; opacity: 0; transform: translateY(-.5rem);
+      transition: opacity .25s var(--v-ease-out), transform .25s var(--v-ease-out), visibility 0s .25s; }
+    .hdr.is-open .hdr__nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .hdr__nav a { font-size: 1.1rem; padding: .85rem 0; border-bottom: 1px solid rgb(241 239 234 / .08); background: none; }
+    .hdr__nav a:last-child { border-bottom: 0; }
+    .cover .title, .v-page .cover .title { padding-top: calc(3.5rem + var(--v-3)); }
+    .folio-m { top: 3.5rem; transform: translateY(calc(-100% - 3.5rem)); }
+    .folio-m.is-on { transform: none; }
+    .folio-m a { display: none; }
   }
+  @media (max-width: 370px) { .hdr__cta { padding: .55em .7em; font-size: .74rem; } }
   /* отзывы: пометка «образец» до подключения карточки Яндекс.Карт */
   .reviews__sample { display: inline-block; margin-bottom: var(--v-5); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; font-weight: 600;
     color: var(--v-accent-ink); background: var(--v-accent); padding: .35em .7em; border-radius: 2px; }
@@ -487,6 +518,21 @@
     <span class="folio-m__bar" id="folioMBar" aria-hidden="true"></span>
   </div>
 
+  <!-- шапка: закреплена при прокрутке; на телефоне меню в «бутерброде» -->
+  <header class="hdr" id="hdr">
+    <a class="hdr__mark" href="#top"><i aria-hidden="true"></i>{{компания}}</a>
+    <nav class="hdr__nav" id="hdrNav" aria-label="Разделы">
+      <a href="#uslugi">Услуги</a>
+      <a href="#etapy">Этапы</a>
+      <a href="#smeta">Смета</a>
+      <a href="#otzyvy">Отзывы</a>
+      <a href="#raschet">Калькулятор</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="hdr__cta" href="#raschet">Рассчитать стоимость</a>
+    <button class="hdr__burger" id="hdrBurger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="hdrNav"><span></span><span></span><span></span></button>
+  </header>
+
   <main id="top">
 
     <!-- ТИТУЛЬНЫЙ ЛИСТ: закреплённая сцена «стройка наоборот». Четыре кадра одного ракурса стопкой, сверху вниз: дом, каркас, фундамент, участок.
@@ -504,21 +550,10 @@
         </div>
         <div class="cover__scrim" aria-hidden="true"></div>
         <div class="v-wrap title">
-          <div class="title__head">
-            <a class="title__mark" href="#top"><i aria-hidden="true"></i>{{компания}}</a>
-            <nav class="menu" aria-label="Разделы">
-              <a href="#uslugi">Услуги</a>
-              <a href="#etapy">Этапы</a>
-              <a href="#smeta">Смета</a>
-              <a href="#otzyvy">Отзывы</a>
-              <a href="#raschet">Калькулятор</a>
-              <a href="#kontakty">Контакты</a>
-            </nav>
-          </div>
           <div class="title__body" data-v-cue="0 1 0 0">
             <p class="demo-for"><span><b>Демо для заказчика</b> · по заказу «Разработка корпоративного сайта строительной компании»</span></p>
-            <span class="v-label">Каркасные дома и бани · по этапам</span>
-            <h1 class="v-display">Строим дома и бани в Москве – не бросим на полпути</h1>
+            <span class="v-label">Не бросим на полпути</span>
+            <h1 class="v-display">Строим каркасные дома и бани в Подмосковье – по этапам и акту</h1>
             <p class="v-lede">Пять этапов стройки, по каждому акт и фотоотчёт. <b>Оплата этапа после приёмки</b>, сумма сметы зафиксирована в договоре.</p>
             <div class="title__cta">
               <a class="v-btn" href="#raschet">Рассчитать стоимость</a>
@@ -526,7 +561,7 @@
             </div>
           </div>
           <div class="title__foot">
-            <span><b>0.1</b>Один участок, один ракурс · Москва и область</span>
+            <span><b>0.1</b>Один участок, один ракурс · Подмосковье</span>
             <p class="cover__state" id="coverState" aria-live="polite">
               <span class="is-on"><i>Шаг 1</i>Каркас</span>
               <span><i>Шаг 2</i>Кровля: дом закрыт от дождя</span>
@@ -729,9 +764,9 @@
       <div class="v-wrap">
         <div class="spread spread--flip">
           <figure class="spread__fig" data-v-reveal="right" data-v-reveal-at="0.1 0.42">
-            <!-- заменить на фото реального объекта в день сдачи -->
-            <div class="fig"><div data-v-parallax="0.4"><img src="assets/house.webp" alt="Готовый каркасный дом с террасой в утренней дымке" width="1600" height="889" loading="lazy" decoding="async"></div></div>
-            <figcaption><b>5.1</b><span>Дом с террасой в день сдачи. Финальный обход, папка документов, ключи.</span></figcaption>
+            <!-- демо-фото (сгенерировано): заменить на фото реального объекта после сдачи -->
+            <div class="fig"><div data-v-parallax="0.4"><img src="assets/house.webp" alt="Гостиная готового каркасного дома: диван у окна в летний сад, на диване спит рыжий кот" width="1600" height="889" loading="lazy" decoding="async"></div></div>
+            <figcaption><b>5.1</b><span>Дом после сдачи: хозяева въехали, кот выбрал диван.</span></figcaption>
           </figure>
           <div class="spread__copy" data-v-in data-v-stagger="70">
             <span class="v-label">Этап 5 из 5</span>
@@ -919,7 +954,7 @@
           </div>
         </div>
         <footer class="colophon__foot">
-          <span>{{компания}} · строительство каркасных домов и бань · Москва и область</span>
+          <span>{{компания}} · строительство каркасных домов и бань · Подмосковье</span>
           <span>{{юрлицо}} · ИНН {{ИНН}} · <a href="{{ссылка-политика}}" rel="noopener">Политика обработки персональных данных</a></span>
         </footer>
       </div>
@@ -1102,6 +1137,25 @@
     window.addEventListener('load', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     measure();
+  })();
+
+  /* шапка: фон при прокрутке, «бутерброд», плавный переход к разделам без хвоста # в адресе */
+  (function () {
+    var h = document.getElementById('hdr'), b = document.getElementById('hdrBurger');
+    function onScroll() { h.classList.toggle('is-scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    function setOpen(o) { h.classList.toggle('is-open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.setAttribute('aria-label', o ? 'Закрыть меню' : 'Открыть меню'); }
+    b.addEventListener('click', function () { setOpen(!h.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', function (e) {
+      if (h.classList.contains('is-open') && !h.contains(e.target)) setOpen(false);
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = a.getAttribute('href').slice(1), t = id === 'top' ? null : document.getElementById(id);
+      if (id !== 'top' && !t) return;
+      e.preventDefault(); setOpen(false);
+      var y = t ? t.getBoundingClientRect().top + window.scrollY - h.offsetHeight - 8 : 0;
+      window.scrollTo({ top: Math.max(y, 0), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   })();
 </script>
 </body>
